@@ -1,0 +1,20 @@
+# Local tooling
+/.npm-cache/
+*.log
+.DS_Store
+Thumbs.db
+
+# Go build and coverage outputs
+/backend/bin/
+/backend/api
+/backend/api.exe
+/backend/coverage.out
+/backend/coverage.html
+
+# Frontend dependencies, build and coverage outputs
+/frontend/node_modules/
+/frontend/dist/
+/frontend/dist-ssr/
+/frontend/coverage/
+*.tsbuildinfo
+*.local

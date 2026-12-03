@@ -1,0 +1,21 @@
+# AI prompt log
+
+This log preserves the original user prompts available in the Codex conversation. Append earlier planning prompts from their original conversation or export when available.
+
+## Codex — Review the planning documents
+
+```text
+Necesito que leas completamente los archivos SPEC.md, DESIGN.md, AGENTS.md y MEMORY.md ubicados en la carpeta raíz del proyecto.
+
+Analiza los requerimientos, el diseño técnico y las instrucciones de desarrollo. Identifica si existen contradicciones o ambigüedades importantes entre los documentos.
+
+Si todo es coherente, plantea un plan de implementación sencillo, dividido en etapas, respetando las decisiones técnicas establecidas y evitando la sobreingeniería.
+
+Todavia no escribas nada de codigo. Primero presenta el plan de implementación para que pueda revisarlo y aprobarlo.
+```
+
+## Codex — Prepare the project
+
+```text
+listo, entonces empecemos por la primera parte de la implementacion que es preparar el proyecto alineando las rutas y registrando las decisiones aprobadas, inicializar backend/ con Go y frontend/ con React, typescript y vite, crear tambien el .gitignore y abrir el registro de prompts con los originales disponibles
+```
