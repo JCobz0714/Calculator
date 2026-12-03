@@ -1,7 +1,125 @@
 :root {
   font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #172a3d;
+  background: #edf2f7;
+  color-scheme: light;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 body {
-  margin: 1rem;
+  margin: 0;
+}
+
+main {
+  width: min(100% - 2rem, 32rem);
+  margin: clamp(1.5rem, 8vw, 5rem) auto;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.calculator {
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 1px solid #cbd7e3;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 0.75rem 2rem rgb(23 42 61 / 8%);
+}
+
+fieldset {
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.operands {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.75rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+label {
+  font-weight: 600;
+}
+
+select, input, button {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #7b8da0;
+  border-radius: 0.45rem;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+}
+
+select:focus-visible, input:focus-visible, button:focus-visible {
+  outline: 2px solid #1261b4;
+  outline-offset: 2px;
+}
+
+button {
+  border-color: #154f89;
+  color: #fff;
+  background: #154f89;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover:enabled {
+  background: #103d6b;
+}
+
+fieldset:disabled {
+  opacity: 0.7;
+}
+
+button:disabled {
+  cursor: wait;
+}
+
+[aria-invalid='true'] {
+  border-color: #a12224;
+}
+
+.field-error {
+  margin: 0;
+  color: #a12224;
+  font-size: 0.875rem;
+}
+
+.feedback {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.45rem;
+  overflow-wrap: anywhere;
+  background: #edf4fb;
+}
+
+.calculation-result {
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.api-error {
+  color: #8e1b20;
+  background: #fceced;
 }

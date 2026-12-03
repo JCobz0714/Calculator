@@ -31,3 +31,9 @@ empecemos ahora con la implementacion de la segunda parte: Crear las siete funci
 ```text
 empecemos ahora con la implementacion de la tercera parte: Conectar el único endpoint al núcleo. Distinguir, por ejemplo, operands: null (MISSING_REQUIRED_FIELD) de operands: [null, 2] (INVALID_OPERAND). Verificar con httptest los estados, los códigos y el resultado numérico para los casos AC-01 a AC-19.
 ```
+
+## Codex — Implement and test the calculator frontend
+
+```text
+empecemos ahora con la implementacion de la cuarta parte: Crear los componentes previstos y calculatorApi.ts. Conservar las entradas como texto hasta validarlas, enviar un solo operando para raíz y etiquetar claramente porcentaje y potencia. Con Vitest y React Testing Library, comprobar la petición enviada, la expresión mostrada, la carga, los envíos duplicados y los fallos de API o red
+```
