@@ -40,19 +40,20 @@ Build and submit a full-stack calculator for a job assessment. The employer expe
 | --- | --- |
 | Planning and API contract | Approved. The specification and design are in `docs/`. |
 | Project setup | Initialized `backend/go.mod`, the React and TypeScript frontend, the npm lockfile and the root `.gitignore`. |
-| Backend | Implemented all seven operations and verified them through `Calculate`. The HTTP handler and its tests are pending. |
+| Backend | Implemented all seven operations and connected `POST /api/calculate` to `Calculate`. Verified AC-01 through AC-19 with `httptest`. |
 | Frontend | The starter compiles. Calculator components, API client and tests are pending. |
-| Integration and deliverables | Integration, full-stack coverage, README and submission are pending. The prompt log includes the available Codex prompts through the calculator implementation. Earlier planning prompts can be added from their original conversation or export. |
+| Integration and deliverables | Frontend integration, full-stack coverage, README and submission are pending. The prompt log includes the available Codex prompts through the HTTP endpoint implementation. Earlier planning prompts can be added from their original conversation or export. |
 
 ## Next steps
 
-1. Implement the handler and API tests, then the frontend and frontend tests.
+1. Implement the frontend and API client, then test visible behavior and integration with the API.
 2. Verify integration, record measured coverage and complete the README and prompt log before submission. Docker is optional.
 
 ## Verification
 
 - The `calculator` module declares Go 1.22.0 for standard-library method routing. `go fmt ./...`, `go vet ./...` and `go test ./...` succeeded from `backend/`.
-- `go test -count=1 '-coverprofile=coverage.out' ./...` and `go tool cover '-func=coverage.out'` measured 100.0% statement coverage for `internal/calculator`.
+- `go test -count=1 '-coverprofile=coverage.out' ./...` and `go tool cover '-func=coverage.out'` measured statement coverage of 100.0% in `internal/calculator`, 96.2% in `internal/handler` and 92.0% overall.
+- Built `cmd/api` and sent requests to port 8080. Verified a numeric success response, both null error codes, 405 with `Allow: POST` and 404 for an unregistered path.
 - `npm ci --offline` replayed the lockfile from the populated npm cache and `npm run build` compiled the frontend with Node v24.16.0.
 - `npm run test -- --passWithNoTests` started Vitest and found no test files.
 
@@ -60,5 +61,6 @@ Build and submit a full-stack calculator for a job assessment. The employer expe
 
 - Project preparation: developer approved the first stage. The scaffold and approved decisions are ready for the calculator package.
 - Calculator package: verified the seven operations, operand validation, domain errors, overflow and valid zero results through `Calculate`.
+- HTTP endpoint: verified the JSON contract and the calculation route with automated tests and a local server run.
 
 For later entries, record the completed task, relevant files, checks actually run and their results, unresolved issues, and the next focused task. Keep the log concise and free of secrets or personal information.

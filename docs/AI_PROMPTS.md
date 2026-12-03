@@ -25,3 +25,9 @@ listo, entonces empecemos por la primera parte de la implementacion que es prepa
 ```text
 empecemos ahora con la implementacion de la segunda parte: Crear las siete funciones independientes, el registro privado y los errores centinela. Probar a través de Calculate la cantidad de operandos, los valores finitos, las restricciones de dominio y el desbordamiento. Verificar también los casos válidos fáciles de rechazar por error, como (-2)^3, el resultado cero y los porcentajes negativos
 ```
+
+## Codex — Connect and test the HTTP endpoint
+
+```text
+empecemos ahora con la implementacion de la tercera parte: Conectar el único endpoint al núcleo. Distinguir, por ejemplo, operands: null (MISSING_REQUIRED_FIELD) de operands: [null, 2] (INVALID_OPERAND). Verificar con httptest los estados, los códigos y el resultado numérico para los casos AC-01 a AC-19.
+```
