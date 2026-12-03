@@ -64,5 +64,6 @@ Build and submit a full-stack calculator for a job assessment. The employer expe
 - HTTP endpoint: verified the JSON contract and the calculation route with automated tests and a local server run.
 - Frontend: verified request payloads, submitted expressions, validation, loading, duplicate prevention, stale results, API errors and retry after network failure.
 - Final verification: reran the backend and frontend checks, exercised the live calculator in the browser, and recorded coverage and setup instructions.
+- Dark theme: applied the requested palette and 5 px button press effect in `frontend/src/index.css`. Verified the rendered colors, keyboard focus, hover and a live calculation. The existing 29 frontend tests and the production build passed.
 
 For later entries, record the completed task, relevant files, checks actually run and their results, unresolved issues, and the next focused task. Keep the log concise and free of secrets or personal information.

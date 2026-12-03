@@ -193,3 +193,48 @@ Let's now start implementing the fourth stage: create the planned components and
 ```text
 Let's now start implementing the fifth and final stage: run both services, test all seven operations, simulate an API outage, and review the interface on mobile. Run code formatting, go vet, tests for both layers, and npm run build. Document the measured test coverage and how to reproduce it in docs/COVERAGE.md. Complete the README, the prompt log, and the memory file. Docker remains an optional improvement after verifying the mandatory deliverables.
 ```
+
+### 7. Redesigning the application's frontend part
+
+````text
+I want to redesign the frontend to give it a darker appearance. First, the color palette we will use is the following:
+
+- General background: #0F172A
+- Main card: #111827
+- Result card: #172033
+- Primary button: #00E1FF
+- Button hover: #00CBE6
+- Primary text: #F8FAFC
+- Secondary text: #94A3B8
+- Input fields: #1E293B
+- Borders: #334155
+
+For the button design, I would like you to use the following CSS code I found on Uiverse.io as a reference for implementing the button's behavior:
+
+```css
+/* From Uiverse.io by krlozCJ */
+button {
+  border: none;
+  outline: none;
+  background-color: #6c5ce7;
+  padding: 10px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 5px;
+  transition: all ease 0.1s;
+  box-shadow: 0px 5px 0px 0px #a29bfe;
+}
+
+button:active {
+  transform: translateY(5px);
+  box-shadow: 0px 0px 0px 0px #a29bfe;
+}
+```
+
+When implementing these frontend design changes:
+
+- Ensure that the frontend continues to run successfully.
+- Run the frontend tests and ensure they all pass.
+- Update the tests only if the user interface changes require it.
+````

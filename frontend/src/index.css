@@ -1,9 +1,21 @@
 :root {
+  --page-background: #0f172a;
+  --card-background: #111827;
+  --result-background: #172033;
+  --button-background: #00e1ff;
+  --button-hover: #00cbe6;
+  --button-depth: color-mix(in srgb, var(--button-hover) 65%, var(--card-background));
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --input-background: #1e293b;
+  --border-color: #334155;
+  --error-color: #fda4af;
+
   font-family: system-ui, sans-serif;
   line-height: 1.5;
-  color: #172a3d;
-  background: #edf2f7;
-  color-scheme: light;
+  color: var(--text-primary);
+  background: var(--page-background);
+  color-scheme: dark;
 }
 
 *, *::before, *::after {
@@ -28,10 +40,10 @@ h1 {
 
 .calculator {
   padding: clamp(1rem, 4vw, 1.75rem);
-  border: 1px solid #cbd7e3;
+  border: 1px solid var(--border-color);
   border-radius: 1rem;
-  background: #fff;
-  box-shadow: 0 0.75rem 2rem rgb(23 42 61 / 8%);
+  background: var(--card-background);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 25%);
 }
 
 fieldset {
@@ -57,6 +69,7 @@ fieldset {
 }
 
 label {
+  color: var(--text-secondary);
   font-weight: 600;
 }
 
@@ -64,28 +77,35 @@ select, input, button {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.55rem 0.75rem;
-  border: 1px solid #7b8da0;
+  border: 1px solid var(--border-color);
   border-radius: 0.45rem;
   font: inherit;
   color: inherit;
-  background: #fff;
+  background: var(--input-background);
 }
 
 select:focus-visible, input:focus-visible, button:focus-visible {
-  outline: 2px solid #1261b4;
+  outline: 2px solid var(--button-background);
   outline-offset: 2px;
 }
 
 button {
-  border-color: #154f89;
-  color: #fff;
-  background: #154f89;
-  font-weight: 650;
+  border: 0;
+  color: var(--page-background);
+  background: var(--button-background);
+  font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 5px 0 var(--button-depth);
+  transition: background-color 100ms ease, box-shadow 100ms ease, transform 100ms ease;
 }
 
 button:hover:enabled {
-  background: #103d6b;
+  background: var(--button-hover);
+}
+
+button:active:enabled {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 var(--button-depth);
 }
 
 fieldset:disabled {
@@ -94,24 +114,33 @@ fieldset:disabled {
 
 button:disabled {
   cursor: wait;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
 }
 
 [aria-invalid='true'] {
-  border-color: #a12224;
+  border-color: var(--error-color);
 }
 
 .field-error {
   margin: 0;
-  color: #a12224;
+  color: var(--error-color);
   font-size: 0.875rem;
 }
 
 .feedback {
   margin: 1rem 0 0;
   padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
   border-radius: 0.45rem;
   overflow-wrap: anywhere;
-  background: #edf4fb;
+  color: var(--text-secondary);
+  background: var(--result-background);
 }
 
 .calculation-result {
@@ -119,7 +148,10 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 
+.calculation-result strong {
+  color: var(--text-primary);
+}
+
 .api-error {
-  color: #8e1b20;
-  background: #fceced;
+  color: var(--error-color);
 }

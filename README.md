@@ -25,6 +25,18 @@ npm ci
 npm run dev
 ```
 
+**Windows PowerShell Note:** If PowerShell blocks npm
+commands due to script execution policies, use `npm.cmd`
+instead of `npm`. This does not require changing your
+system's execution policy.
+>
+> Examples:
+> - `npm.cmd ci`
+> - `npm.cmd run dev`
+> - `npm.cmd run test`
+> - `npm.cmd run test:coverage`
+> - `npm.cmd run build`
+>  
 Open [http://localhost:5173](http://localhost:5173). Vite forwards `/api` requests to the Go server on port `8080`. Stop each service with Ctrl+C.
 
 ## REST API
