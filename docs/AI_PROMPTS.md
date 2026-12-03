@@ -37,3 +37,9 @@ empecemos ahora con la implementacion de la tercera parte: Conectar el único en
 ```text
 empecemos ahora con la implementacion de la cuarta parte: Crear los componentes previstos y calculatorApi.ts. Conservar las entradas como texto hasta validarlas, enviar un solo operando para raíz y etiquetar claramente porcentaje y potencia. Con Vitest y React Testing Library, comprobar la petición enviada, la expresión mostrada, la carga, los envíos duplicados y los fallos de API o red
 ```
+
+## Codex — Verify the application and complete the documentation
+
+```text
+empecemos ahora con la implementacion de la quinta y ultima parte: Ejecutar ambos servicios, probar las siete operaciones, simular una API caída y revisar la interfaz en móvil. Ejecutar formato, go vet, pruebas de ambas capas y npm run build. Documentar en docs/COVERAGE.md la cobertura medida y cómo reproducirla. Completar el README, el registro de prompts y la memoria. Docker queda como mejora opcional después de verificar los entregables obligatorios
+```

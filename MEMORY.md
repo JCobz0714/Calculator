@@ -42,21 +42,20 @@ Build and submit a full-stack calculator for a job assessment. The employer expe
 | Project setup | Initialized `backend/go.mod`, the React and TypeScript frontend, the npm lockfile and the root `.gitignore`. |
 | Backend | Implemented all seven operations and connected `POST /api/calculate` to `Calculate`. Verified AC-01 through AC-19 with `httptest`. |
 | Frontend | Implemented the seven operations in the form, field validation, loading and accessible result and error feedback. The API client sends requests through the Vite proxy. |
-| Integration and deliverables | A live proxy smoke check succeeded. The browser checklist, final coverage report, README and submission are pending. The prompt log includes the available Codex prompts through the frontend implementation. Earlier planning prompts can be added from their original conversation or export. |
+| Integration and deliverables | Verified all seven operations, backend outage and narrow layouts with both services. Completed the README, coverage report and log of original prompts available in this conversation. |
 
 ## Next steps
 
-1. Verify the seven operations and backend outage in the browser, including a narrow mobile viewport.
-2. Record measured coverage and complete the README and prompt log before submission. Docker is optional.
+- Submission remains with the developer. Earlier planning prompts can be included if available from their original conversation or export. Docker remains optional.
 
 ## Verification
 
 - The `calculator` module declares Go 1.22.0 for standard-library method routing. `go fmt ./...`, `go vet ./...` and `go test ./...` succeeded from `backend/`.
 - `go test -count=1 '-coverprofile=coverage.out' ./...` and `go tool cover '-func=coverage.out'` measured statement coverage of 100.0% in `internal/calculator`, 96.2% in `internal/handler` and 92.0% overall.
 - Built `cmd/api` and sent requests to port 8080. Verified a numeric success response, both null error codes, 405 with `Allow: POST` and 404 for an unregistered path.
-- `npm ci --offline` replayed the lockfile from the populated npm cache during setup.
-- `npm run test` and `npm run test:coverage` both passed 29 frontend tests. V8 reported 100% statement and 96.29% branch coverage for the files exercised by Vitest. `npm run build` succeeded with Node v24.16.0.
-- A request through the local Vite proxy returned `-20` for `-10%` of `200`. When Go stopped, the proxy returned an empty HTTP 502. A React test verified the unavailable API message for that response.
+- `npm ci --offline` replayed the lockfile from the populated npm cache. `npm run test` and `npm run test:coverage` both passed 29 frontend tests. V8 measured 98.80% statement and 96.29% branch coverage across frontend source. `npm run build` succeeded with Node v24.16.0.
+- The browser displayed correct results for all seven operations with both services running. At 320 and 390 CSS pixels, the controls and results fit without horizontal scrolling. Stopping Go cleared the prior result on resubmission and displayed the API unavailable message.
+- See [coverage and verification](docs/COVERAGE.md) for reproduction commands and observed browser results.
 
 ## Handoff log
 
@@ -64,5 +63,6 @@ Build and submit a full-stack calculator for a job assessment. The employer expe
 - Calculator package: verified the seven operations, operand validation, domain errors, overflow and valid zero results through `Calculate`.
 - HTTP endpoint: verified the JSON contract and the calculation route with automated tests and a local server run.
 - Frontend: verified request payloads, submitted expressions, validation, loading, duplicate prevention, stale results, API errors and retry after network failure.
+- Final verification: reran the backend and frontend checks, exercised the live calculator in the browser, and recorded coverage and setup instructions.
 
 For later entries, record the completed task, relevant files, checks actually run and their results, unresolved issues, and the next focused task. Keep the log concise and free of secrets or personal information.
