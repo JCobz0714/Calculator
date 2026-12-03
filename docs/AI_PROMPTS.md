@@ -19,3 +19,9 @@ Todavia no escribas nada de codigo. Primero presenta el plan de implementación 
 ```text
 listo, entonces empecemos por la primera parte de la implementacion que es preparar el proyecto alineando las rutas y registrando las decisiones aprobadas, inicializar backend/ con Go y frontend/ con React, typescript y vite, crear tambien el .gitignore y abrir el registro de prompts con los originales disponibles
 ```
+
+## Codex — Implement and test the calculator package
+
+```text
+empecemos ahora con la implementacion de la segunda parte: Crear las siete funciones independientes, el registro privado y los errores centinela. Probar a través de Calculate la cantidad de operandos, los valores finitos, las restricciones de dominio y el desbordamiento. Verificar también los casos válidos fáciles de rechazar por error, como (-2)^3, el resultado cero y los porcentajes negativos
+```
